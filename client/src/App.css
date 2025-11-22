@@ -6,36 +6,41 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: radial-gradient(circle at top, #131313, #000);
+  background: linear-gradient(135deg, #1b0133, #000);
   font-family: 'Poppins', sans-serif;
 }
 
-/* Glass card */
+/* Glass card - new purple theme */
 .glass-card {
   width: 90%;
-  max-width: 450px;
-  height: 75vh;              /* Fixes height */
-  padding: 20px;
-  border-radius: 20px;
-  backdrop-filter: blur(18px);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0px 0px 30px rgba(0, 200, 255, 0.3);
+  max-width: 470px;
+  height: 75vh;
+  padding: 25px;
+  border-radius: 18px;
+  backdrop-filter: blur(20px);
+  background: rgba(80, 0, 120, 0.25);
+  border: 1px solid rgba(150, 50, 255, 0.4);
+  box-shadow: 0px 0px 40px rgba(190, 50, 255, 0.6);
   text-align: center;
 
-  overflow-y: auto;          /* <-- content scrolls INSIDE the card */
-  padding-bottom: 150px;     /* space for fixed buttons */
+  overflow-y: auto;
+  padding-bottom: 150px;
 }
 
 /* Avatar */
 .avatar-container {
-  width: 160px;
-  height: 160px;
-  margin: 20px auto 10px auto;   /* <--- Added spacing */
+  width: 170px;
+  height: 170px;
+  margin: 10px auto;
   overflow: hidden;
   border-radius: 50%;
-  border: 4px solid #00e1ff;
-  transition: 0.3s;
+  border: 5px solid #9d4bff;
+  animation: neonGlow 2s infinite alternate;
+}
+
+@keyframes neonGlow {
+  from { box-shadow: 0 0 10px #8a3df6; }
+  to { box-shadow: 0 0 25px #d17aff; }
 }
 
 .avatar {
@@ -44,23 +49,23 @@
   object-fit: cover;
 }
 
-/* When bot is talking */
+/* When bot talks */
 .avatar-container.talking {
-  animation: headMove 0.8s infinite ease-in-out alternate;
+  animation: headMove 0.7s infinite ease-in-out alternate, neonGlow 2s infinite alternate;
 }
 
 @keyframes headMove {
-  from { transform: rotate(-3deg); }
-  to { transform: rotate(3deg); }
+  from { transform: translateX(-3px); }
+  to { transform: translateX(3px); }
 }
 
-/* Response Text */
+/* Bot response */
 .response-text {
   opacity: 0;
   transform: translateY(20px);
-  color: #fff;
+  color: #f7e9ff;
   font-size: 18px;
-  margin-top: 25px;
+  margin-top: 20px;
   transition: 0.4s;
 }
 
@@ -71,65 +76,57 @@
 
 /* Buttons */
 .button-group {
-  margin-top: 30px;
-  margin-bottom: 10px;
   display: flex;
   justify-content: center;
   gap: 20px;
 }
 
 .mic-button {
-  padding: 15px 40px;
+  padding: 15px 35px;
   font-size: 18px;
-  background: linear-gradient(135deg, #00e1ff, #006aff);
+  background: linear-gradient(135deg, #9d4bff, #5a00cc);
   color: #fff;
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  transition: 0.25s;
+  transition: 0.25s ease;
 }
 
 .mic-button:hover {
-  box-shadow: 0px 0px 15px #00e1ff;
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(160, 70, 255, 0.7);
 }
 
-/* Pulsing animation when listening */
 .listening-pulse {
   animation: pulse 1s infinite;
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 #00e1ff; }
-  70% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(0, 225, 255, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 225, 255, 0); }
+  0% { transform: scale(1); box-shadow: 0 0 0 0 #c78aff; }
+  70% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(207, 163, 255, 0); }
+  100% { transform: scale(1); }
 }
 
 .stop-button {
-  padding: 15px 30px;
+  padding: 15px 35px;
   font-size: 18px;
-  margin-left: 15px;
-  background: #ff0033;
-  color: #fff;
+  background: #ff0066;
+  color: white;
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  transition: 0.25s;
+  transition: 0.25s ease;
 }
 
 .stop-button:hover {
-  box-shadow: 0px 0px 15px #ff0033;
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 0, 102, 0.7);
 }
 
-.fixed-buttons button {
-  box-shadow: 0px 0px 20px rgba(0, 225, 255, 0.4);
-  backdrop-filter: blur(10px);
-}
-
-html, body {
-  height: 100%;
-  margin: 0;
-  background: #000; /* fallback */
-  overflow: hidden; /* prevent page scroll */
+.fixed-buttons {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
 }

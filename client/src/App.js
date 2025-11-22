@@ -79,7 +79,7 @@ function App() {
 
         {/* Avatar */}
         <div className={`avatar-container ${talking ? "talking" : ""}`}>
-          <img src="/assets/me.jpg" alt="Me" className="avatar" />
+          <img src="/assets/she.jpg" alt="Me" className="avatar" />
         </div>
 
         {/* Bot response */}
