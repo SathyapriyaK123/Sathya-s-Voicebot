@@ -1,0 +1,17 @@
+# Ignore environment variables
+server/.env
+
+# Node dependencies
+server/node_modules/
+client/node_modules/
+
+# Build folders
+client/build/
+client/dist/
+
+# Logs
+*.log
+
+# OS junk files
+.DS_Store
+Thumbs.db
